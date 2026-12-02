@@ -1,0 +1,44 @@
+﻿@model To_Do_lList_System.ViewModels.TaskCreateViewModel
+
+@{
+    ViewData["Title"] = "Add Task";
+}
+
+<div class="container mt-5">
+    <div class="card shadow p-4 mx-auto" style="max-width: 550px;">
+
+        <h2 class="text-center mb-4">Add New Task</h2>
+
+        <form asp-action="Create"
+              method="post"
+              enctype="multipart/form-data">
+
+            <input type="hidden" asp-for="UserId" />
+
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label">Task Name</label>
+                <input asp-for="Name" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label">Description</label>
+                <textarea asp-for="Description" class="form-control"></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="DueTime" class="form-label">Due Time</label>
+                <input asp-for="DueTime" type="datetime-local" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="File" class="form-label">Attachment (PDF)</label>
+                <input asp-for="File" type="file" class="form-control" accept=".pdf" />
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">
+                Add Task
+            </button>
+
+        </form>
+    </div>
+</div>

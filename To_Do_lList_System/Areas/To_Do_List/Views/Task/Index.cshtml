@@ -1,0 +1,89 @@
+﻿@model IEnumerable<To_Do_lList_System.Models.Task>
+
+@{
+    ViewData["Title"] = "My Tasks";
+    var userId = Context.Request.Query["userId"].ToString();
+}
+
+<div class="container mt-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>My Tasks</h2>
+
+        <a asp-action="Create"
+           asp-route-userId="@userId"
+           class="btn btn-primary">
+            + Add Task
+        </a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            You don't have any tasks yet.
+        </div>
+    }
+    else
+    {
+        <table class="table table-bordered table-hover">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>Task Name</th>
+                    <th>Description</th>
+                    <th>Created At</th>
+                    <th>Due Time</th>
+                    <th>Attachment</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var task in Model)
+                {
+                    <tr>
+                        <td>@task.Name</td>
+                        <td>@task.Description</td>
+                        <td>@task.CreatedAt.ToString("dd/MM/yyyy")</td>
+                        <td>@task.DueTime.ToString("dd/MM/yyyy HH:mm")</td>
+
+                        <td>
+                            @if (!string.IsNullOrEmpty(task.FilePath))
+                            {
+                                <a href="@task.FilePath" target="_blank">
+                                    View File
+                                </a>
+                            }
+                            else
+                            {
+                                <span>No File</span>
+                            }
+                        </td>
+
+                        <td>
+                            <a asp-action="Edit"
+                               asp-route-id="@task.Id"
+                               asp-route-userId="@userId"
+                               class="btn btn-warning btn-sm">
+                                Edit
+                            </a>
+
+                            <form asp-action="Delete" method="post" class="d-inline">
+                                <input type="hidden" name="id" value="@task.Id" />
+                                <input type="hidden" name="userId" value="@userId" />
+
+                                <button type="submit"
+                                        class="btn btn-danger btn-sm"
+                                        onclick="return confirm('Are you sure?')">
+                                    Delete
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+
+        </table>
+    }
+
+</div>

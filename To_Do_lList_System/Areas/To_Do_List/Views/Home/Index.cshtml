@@ -1,0 +1,107 @@
+﻿@{
+    ViewData["Title"] = "Welcome";
+}
+
+<style>
+    .welcome-card {
+        background: white;
+        border-radius: 20px;
+        padding: 55px 35px;
+        box-shadow: 0 5px 25px rgba(90, 70, 150, 0.08);
+        margin-top: 35px;
+    }
+
+    .welcome-icon {
+        width: 230px;
+        height: 230px;
+        background: #f0edff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: auto;
+        font-size: 100px;
+    }
+
+    .welcome-title {
+        color: #242044;
+        font-weight: bold;
+    }
+
+    .welcome-text {
+        color: #77738f;
+    }
+
+    .name-input {
+        border: 1px solid #dcd8ed;
+        border-radius: 10px;
+        padding: 13px;
+    }
+
+        .name-input:focus {
+            border-color: #7952b3;
+            box-shadow: 0 0 0 3px rgba(121, 82, 179, 0.12);
+        }
+
+    .welcome-btn {
+        background: #7952b3;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        padding: 13px;
+        font-weight: 600;
+    }
+
+        .welcome-btn:hover {
+            background: #624094;
+            color: white;
+        }
+</style>
+
+<div class="welcome-card">
+    <div class="row align-items-center">
+
+        <!-- Illustration -->
+        <div class="col-md-6 text-center mb-4 mb-md-0">
+            <div class="welcome-icon">
+                📝
+            </div>
+        </div>
+
+        <!-- Welcome Form -->
+        <div class="col-md-6 text-center">
+
+            <h1 class="welcome-title">
+                Welcome to My To-Do List!
+            </h1>
+
+            <p class="welcome-text fs-5 mt-3">
+                Enter your name to get started
+            </p>
+
+            <form asp-action="Index" method="post">
+
+                <div class="mb-3">
+                    <label for="name" class="form-label fw-semibold">
+                        Your Name
+                    </label>
+
+                    <input type="text"
+                           id="name"
+                           name="name"
+                           class="form-control"
+                           placeholder="Enter your name"
+                           required />
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">
+                    Continue
+                </button>
+
+            </form>
+
+        </div>
+
+        </div>
+    </div>
+</div>
